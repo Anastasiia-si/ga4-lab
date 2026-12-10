@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<!-- Google tag (gtag.js) - GA4, stream TestWeb -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQZE5YFJ83"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VQZE5YFJ83');
+</script>
+<!-- End Google tag -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4 Lab 2 - demo site</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+.spacer { height: 1500px; }
+</style>
+</head>
+<body>
+<h1>Демо-сторінка для перевірки GA4</h1>
+<p>Тег gtag.js надсилає page_view, а розширена статистика - scroll, click, file_download, view_search_results.</p>
+<p><a href="https://support.google.com/analytics/">Довідка Google Analytics (вихідний клік)</a></p>
+<p><a href="price-list.pdf">Завантажити прайс (PDF)</a></p>
+<form action="./" method="get">
+<input type="search" name="q" placeholder="Пошук по сайту">
+<button type="submit">Шукати</button>
+</form>
+<p><button id="cta">Залишити заявку</button></p>
+<script>
+document.getElementById('cta').addEventListener('click', function () {
+gtag('event', 'generate_lead', { lead_source: 'cta_button' });
+});
+</script>
+<div class="spacer"></div>
+<p>Кінець сторінки.</p>
+</body>
+</html>
